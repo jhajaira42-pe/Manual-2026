@@ -224,7 +224,12 @@ textarea.inp{resize:none;height:68px}
     <div class="top-sub" id="alert-sub">Cargando...</div>
   </div>
   <div class="scroll">
-    <div class="card bl" style="margin-top:4px"><div class="cb">Zubaleros confirmados para hoy. Contáctalos antes de que lleguen a tienda.</div></div>
+    <div class="card bl" style="margin-top:4px">
+      <div class="cb">
+        <strong>Individual:</strong> toca "Individual →" para capacitar a esa persona sola.<br>
+        <strong>Grupal:</strong> marca el ✓ de quienes llegaron a tienda → aparece el botón para capacitarlos juntos.
+      </div>
+    </div>
     <div id="alert-list"></div>
   </div>
 </div>
@@ -337,11 +342,12 @@ textarea.inp{resize:none;height:68px}
     <div class="fl"><label>TIENDA PRINCIPAL</label>
       <select class="sel" id="cfg-tienda">
         <option value="">Seleccionar...</option>
-        <option>Wong 2 de Mayo</option><option>Wong San Borja</option>
-        <option>Wong Benavides</option><option>Wong Marsano</option>
-        <option>Metro Aramburú</option><option>Metro La Molina</option>
-        <option>T101</option><option>T104</option><option>T107</option>
-        <option>S003</option><option>T121</option><option>H016/T118</option>
+        <option>Wong 2 de Mayo</option>
+        <option>Wong San Borja</option>
+        <option>Wong Benavides</option>
+        <option>Wong Marsano</option>
+        <option>Metro Aramburú</option>
+        <option>Metro La Molina</option>
       </select>
     </div>
     <div style="margin-top:12px"><button class="btn" onclick="saveSetup()">Guardar</button></div>
@@ -533,42 +539,119 @@ function demoAlerts() {
   ];
 }
 
+let alertSelected = new Set(); // ids selected for group
+
 function renderAlert() {
   document.getElementById('alert-sub').textContent = S.prof.tienda || 'Todas las tiendas';
+  alertSelected = new Set();
   loadAlerts().then(data => {
     const list = document.getElementById('alert-list');
-    if (!data.length) { list.innerHTML = '<div style="text-align:center;padding:48px;color:var(--sub);font-size:13px">Sin ingresos para hoy</div>'; return; }
-    list.innerHTML = data.map((z,i) => {
-      const c = COLORS[i % COLORS.length];
-      const ini = ((z.nombres||'?')[0] + (z.apellidos||'?')[0]).toUpperCase();
-      const gig = (z.tipo||'').toLowerCase().includes('gig');
-      return `<div class="zcard" onclick='addFromAlert(${JSON.stringify(z)})'>
-        <div class="zav" style="background:${c[0]};color:${c[1]}">${ini}</div>
-        <div class="zinfo"><div class="zname">${z.nombres} ${z.apellidos}</div><div class="zmeta">📱 ${z.telefono}</div></div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
-          <span class="ztag ${gig?'tg-gig':'tg-pla'}">${gig?'Gig':'Planilla'}</span>
-          <span style="font-size:11px;color:${z.contactado?'#0F6E48':'#C0C4BC'}">${z.contactado?'✓ Contactado':'· Pendiente'}</span>
-        </div>
-      </div>`;
-    }).join('');
+    if (!data.length) { 
+      list.innerHTML = '<div style="text-align:center;padding:48px;color:var(--sub);font-size:13px">Sin ingresos para hoy</div>'; 
+      updateAlertGroupBtn();
+      return; 
+    }
+    window._alertData = data;
+    renderAlertCards(data);
   });
 }
 
-function addFromAlert(z) {
-  const modal = `<div style="font-size:13px;margin-bottom:8px">¿Agregar <strong>${z.nombres} ${z.apellidos}</strong> a la sesión?</div>`;
-  if (!confirm(`Agregar ${z.nombres} ${z.apellidos} a la sesión?`)) return;
-  const exists = S.group.find(p => p.id === 'a'+z.fila);
-  if (!exists) {
-    S.group.push({
-      id: 'a'+z.fila, fila: z.fila,
+function renderAlertCards(data) {
+  const list = document.getElementById('alert-list');
+  list.innerHTML = data.map((z,i) => {
+    const id = 'a'+(z.fila||i);
+    const c = COLORS[i % COLORS.length];
+    const ini = ((z.nombres||'?')[0] + (z.apellidos||'?')[0]).toUpperCase();
+    const gig = (z.tipo||'').toLowerCase().includes('gig');
+    const sel = alertSelected.has(id);
+    return `<div class="zcard ${sel?'sel':''}" id="alc-${id}" style="gap:10px">
+      <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:0">
+        <div class="zchk" id="achk-${id}" onclick="toggleAlertSel('${id}',event)" style="flex-shrink:0">${sel?'✓':''}</div>
+        <div class="zav" style="background:${c[0]};color:${c[1]}">${ini}</div>
+        <div class="zinfo">
+          <div class="zname">${z.nombres} ${z.apellidos}</div>
+          <div class="zmeta">📱 ${z.telefono} · <span class="ztag ${gig?'tg-gig':'tg-pla'}" style="font-size:10px;padding:1px 6px">${gig?'Gig':'Planilla'}</span></div>
+          <div style="font-size:11px;color:${z.contactado?'#0F6E48':'#C0C4BC'};margin-top:2px">${z.contactado?'✓ Contactado':'· Pendiente'}</div>
+        </div>
+      </div>
+      <button onclick='addFromAlert(${JSON.stringify(z).replace(/'/g,"&#39;")})' style="font-family:Lexend,sans-serif;font-size:12px;font-weight:600;background:var(--accent);color:#fff;border:none;border-radius:var(--rs);padding:8px 14px;cursor:pointer;white-space:nowrap;flex-shrink:0">Individual →</button>
+    </div>`;
+  }).join('');
+  updateAlertGroupBtn();
+}
+
+function toggleAlertSel(id, e) {
+  e.stopPropagation();
+  if (alertSelected.has(id)) alertSelected.delete(id);
+  else alertSelected.add(id);
+  const card = document.getElementById('alc-'+id);
+  const chk  = document.getElementById('achk-'+id);
+  if (card) card.classList.toggle('sel', alertSelected.has(id));
+  if (chk)  chk.textContent = alertSelected.has(id) ? '✓' : '';
+  updateAlertGroupBtn();
+}
+
+function updateAlertGroupBtn() {
+  let btn = document.getElementById('alert-group-btn');
+  if (!btn) {
+    const foot = document.createElement('div');
+    foot.className = 'foot';
+    foot.id = 'alert-group-foot';
+    foot.innerHTML = '<button class="btn" id="alert-group-btn" onclick="startGroupFromAlert()"></button>';
+    document.getElementById('s-alert').appendChild(foot);
+    btn = document.getElementById('alert-group-btn');
+  }
+  const foot = document.getElementById('alert-group-foot');
+  const n = alertSelected.size;
+  if (n === 0) {
+    foot.style.display = 'none';
+  } else {
+    foot.style.display = 'block';
+    btn.textContent = `Capacitar ${n} persona${n>1?'s':''} juntas →`;
+  }
+}
+
+function startGroupFromAlert() {
+  const data = window._alertData || [];
+  S.group = data
+    .filter((z,i) => alertSelected.has('a'+(z.fila||i)))
+    .map((z,i) => ({
+      id: 'a'+(z.fila||i), fila: z.fila,
       nombre: z.nombres, apellidos: z.apellidos,
       nombres: z.nombres, dni: z.dni,
       tienda: z.tienda, tipo: z.tipo,
       modalidad: (z.tipo||'').toLowerCase().includes('gig') ? 'Gig' : 'Planilla',
-    });
-  }
-  back();
-  setTimeout(() => go('s-group-select'), 320);
+    }));
+  if (!S.group.length) return;
+  S.step = 0; S.stepsDone = {};
+  S.groupFailed = {}; S.groupObs = {}; S.groupAtt = {};
+  S.group.forEach(p => { S.groupFailed[p.id] = new Set(); S.groupObs[p.id] = ''; S.groupAtt[p.id] = 'Sí'; });
+  const c = document.getElementById(active), n = document.getElementById('s-sess');
+  c.classList.add('exit'); n.classList.remove('off');
+  setTimeout(() => { c.classList.remove('exit'); c.classList.add('off'); }, 280);
+  stack.push('s-sess'); active = 's-sess';
+  renderStep();
+}
+
+function addFromAlert(z) {
+  // Individual: start session directly with just this person
+  S.group = [{
+    id: 'a'+z.fila, fila: z.fila,
+    nombre: z.nombres, apellidos: z.apellidos,
+    nombres: z.nombres, dni: z.dni,
+    tienda: z.tienda, tipo: z.tipo,
+    modalidad: (z.tipo||'').toLowerCase().includes('gig') ? 'Gig' : 'Planilla',
+  }];
+  S.step = 0; S.stepsDone = {};
+  S.groupFailed = {}; S.groupObs = {}; S.groupAtt = {};
+  S.group.forEach(p => { S.groupFailed[p.id] = new Set(); S.groupObs[p.id] = ''; S.groupAtt[p.id] = 'Sí'; });
+  // Navigate directly to session
+  const c = document.getElementById(active), n = document.getElementById('s-sess');
+  c.classList.add('exit');
+  n.classList.remove('off');
+  setTimeout(() => { c.classList.remove('exit'); c.classList.add('off'); }, 280);
+  stack.push('s-sess'); active = 's-sess';
+  renderStep();
 }
 
 // ══ GROUP SELECT ══
