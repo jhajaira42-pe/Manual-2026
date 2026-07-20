@@ -342,7 +342,7 @@ textarea.inp{resize:none;height:68px}
     <div class="fl"><label>TIENDA PRINCIPAL</label>
       <select class="sel" id="cfg-tienda">
         <option value="">Seleccionar...</option>
-        <option>Wong 2 de Mayo</option>
+        <option>Wong Dos de Mayo</option>
         <option>Wong San Borja</option>
         <option>Wong Benavides</option>
         <option>Wong Marsano</option>
@@ -360,71 +360,60 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXXf3jDg_uKlTVwxCyx
 
 // ══ STEPS DATA ══
 const STEPS = [
-  {emoji:'🏪',t:'Recorrido en tienda',dur:'~20 min',items:[
-    {l:'Presentar al grupo con el supervisor y pickervisor de turno',r:true},
-    {l:'Recorrido: góndolas, almacén, refrigerados, empaque, zona de coches',r:true},
-    {l:'Normativa: marcar productos con código de barra antes de comprarlos',r:true},
-    {l:'Permitir revisión de seguridad: chaleco, bolsillos y mochila',r:true},
-    {l:'Comedor para desayuno/break — prohibido comer en SSHH, área online o piso de venta',r:true},
-    {l:'Ingreso y salida de tienda: siempre por RM o contralor (trastienda)',r:true},
-    {l:'Todo producto comprado debe ser sellado por personal autorizado',r:true},
-    {l:'Guardar contactos en el celular: supervisor + capacitador',r:true},
-  ],note:'Estas normativas aplican a TODAS las tiendas. El grupo debe saber a quién acudir antes de tocar un pedido.'},
-  {emoji:'💰',t:'Modalidades de pago',dur:'~15 min',mod:true,items:[
-    {l:'Confirmar la modalidad de cada persona: Planilla o Gig',r:true,both:true},
-    {l:'Planilla: pago quincenal, sueldo mínimo. Explicar fechas de depósito',r:true,mod:'Planilla'},
-    {l:'Gig: pago por hora, el monto depende de la tienda',r:true,mod:'Gig'},
-    {l:'Gig: el pago depende de tener la app Zubale registrada y activa',r:true,mod:'Gig'},
-    {l:'Registro de asistencia: TODOS llenan formulario al llegar y al retirarse',r:true,both:true},
-    {l:'Gig: registrar el mismo número de celular que usa en la app al marcar asistencia',r:true,mod:'Gig'},
-    {l:'Confirmar que todos tienen cuenta bancaria activa',r:true,both:true},
-  ],note:'No hablar de Recibo por Honorarios — eso es de Adquisiciones. La duda sobre pagos es la principal causa de deserción.'},
-  {emoji:'📲',t:'App Zubale — registro y cobro',dur:'~10 min',items:[
-    {l:'Descargar la app Zubale (Play Store / App Store) — distinta de las apps de picking',r:true},
-    {l:'Crear cuenta con los datos registrados en Adquisiciones',r:true},
-    {l:'Verificar que el registro esté COMPLETO — ningún dato a medias',r:true},
-    {l:'Confirmar que no hay errores de registro ni de acceso en ningún miembro del grupo',r:true},
-  ],note:'La app Zubale es para cobrar (especialmente Gig). Es distinta de Cengo y Janis. Un registro incompleto puede bloquear el pago.'},
-  {emoji:'📱',t:'Apps de picking — Cengo y Janis',dur:'~10 min',items:[
-    {l:'Abrir Cengo: ver pedidos asignados',r:true},
-    {l:'Abrir Janis e iniciar sesión con DNI',r:true},
-    {l:'Mostrar cómo leer la lista de productos y registrar sustituciones',r:true},
-    {l:'Verificar que ambas apps funcionan en TODOS los celulares',r:true},
-  ],note:'Si alguien tiene problema técnico, resolverlo AHORA antes de avanzar.'},
+  {emoji:'🏪',t:'Recorrido en tienda',dur:'~15 min',items:[
+    {l:'Normativa: explicar la obligatoriedad de marcar productos con código de barra antes de ingresarlos a tienda, permitir revisión de mochila y chaleco por seguridad, tiempos de refrigerio (coordinados con el pickervisor), y el flujo de compra para que sea sellado por personal autorizado',r:true},
+    {l:'Recorrido: mostrar área online, piso de venta (abarrotes, bazar, licores, perecibles) y zonas operativas del picker',r:true},
+  ],note:'El zubalero debe conocer la tienda y sus normas antes de tocar cualquier pedido.'},
+
   {emoji:'👥',t:'Reconocimiento de equipo',dur:'~10 min',items:[
-    {l:'Pickervisor: supervisa el picking, primer punto de contacto',r:true},
-    {l:'Agilizador: asigna pedidos — NO es el jefe del zubalero',r:true},
-    {l:'Supervisor de turno: cuándo escalar y cómo comunicarse',r:true},
-    {l:'Personal online Cencosud: cuándo interactúan',r:false},
-  ],note:'El capacitador NO hace funciones de agilizador. Aclararlo explícitamente.'},
+    {l:'Presentar al supervisor y pickervisores de turno — guardar sus contactos en el celular del zubalero',r:true},
+    {l:'Explicar cómo comunicarse con cada uno y qué cosas escalar: operativo al pickervisor, situaciones de tienda al supervisor',r:true},
+    {l:'Explicar en qué momento comunicarse con el personal de Cencosud y cómo hacerlo con respeto y protocolo',r:true},
+  ],note:'El capacitador NO hace funciones de agilizador. El zubalero debe saber a quién acudir en cada situación.'},
+
+  {emoji:'💰',t:'Modalidades de pago',dur:'~15 min',mod:true,items:[
+    {l:'Corte de pagos — Planilla: quincenal, transferencia a cuenta bancaria. Gig: semanal, pago a través de la app Zubale',r:true,both:true},
+    {l:'Planilla: sueldo mínimo S/ 1,130 + bonificación por rol asignado',r:true,mod:'Planilla'},
+    {l:'Gig: pago por orden completada — S/ 5.00 de lunes a sábado · S/ 6.50 los domingos',r:true,mod:'Gig'},
+    {l:'Registro de asistencia: uso del formulario es OBLIGATORIO al ingresar Y al retirarse de turno',r:true,both:true},
+    {l:'Confirmar que el zubalero descargó la app Zubale con sus datos correctos y completos',r:true,both:true},
+  ],note:'No tocar el tema de Recibo por Honorarios — eso lo maneja Adquisiciones.'},
+
+  {emoji:'📱',t:'Apps de picking — Cengo y Janis',dur:'~10 min',items:[
+    {l:'Explicar la importancia de usar el usuario propio en Cengo y Janis — no compartir ni usar cuenta de otra persona',r:true},
+    {l:'Explicar el uso de la app Cengo y Janis: cómo ver pedidos, registrar sustituciones y cerrar orden',r:true},
+    {l:'Confirmar con el supervisor que el zubalero tiene usuario propio creado — si no lo tiene, el supervisor debe gestionarlo antes de iniciar picking',r:true},
+  ],note:'Sin usuario propio el zubalero no puede operar ni queda trazabilidad de sus pedidos.'},
+
   {emoji:'📦',t:'Proceso de picking',dur:'~30 min',items:[
-    {l:'Revisar PPT de procesos de picking con el grupo',r:true},
-    {l:'Protocolo ante faltante: góndola → almacén → alternativa → Cengo',r:true},
-    {l:'Cómo y cuándo llamar al cliente: tono, presentación, alternativas',r:true},
-    {l:'Manipulación: temperatura, fragilidad, vigencia',r:true},
-    {l:'Orden del coche y uso de mochilas térmicas',r:true},
+    {l:'Explicar el proceso de picking paso a paso: cómo leer y ejecutar un pedido en Janis',r:true},
+    {l:'Protocolo ante faltante: buscar en góndola → verificar almacén → proponer alternativa al cliente → registrar en Janis',r:true},
+    {l:'Cómo y cuándo llamar al cliente: presentación, tono, informar alternativas antes de hacer el cambio',r:true},
+    {l:'Manipulación correcta: temperatura, fragilidad, vigencia al seleccionar productos',r:true},
+    {l:'Orden del coche y uso correcto de mochilas térmicas',r:true},
   ],note:'Aunque digan que ya saben, siempre repasar el protocolo base en grupo.'},
+
   {emoji:'⭐',t:'CSAT — Obligatorio',dur:'~20 min',items:[
-    {l:'Qué es el CSAT: calificación del cliente después del pedido',r:true},
-    {l:'Ejemplo real de CSAT alto (qué hizo bien el picker)',r:true},
-    {l:'Ejemplo real de CSAT bajo (qué falló y cómo evitarlo)',r:true},
-    {l:'Umbral: CSAT bajo 70% genera re-capacitación',r:true},
-    {l:'Pedir que alguien del grupo explique con sus palabras qué es el CSAT',r:true},
+    {l:'Qué es el CSAT: calificación del cliente después de recibir su pedido (1 a 5)',r:true},
+    {l:'Ejemplo real de CSAT alto: qué hizo bien el picker',r:true},
+    {l:'Ejemplo real de CSAT bajo: qué falló y cómo evitarlo',r:true},
+    {l:'Umbral: CSAT bajo 70% genera seguimiento y re-capacitación',r:true},
   ],note:'El CSAT es la carta de presentación de cada zubalero. Paso obligatorio.'},
+
   {emoji:'🛒',t:'Picking con acompañamiento',dur:'~4 horas',items:[
     {l:'Asignar primer pedido real a cada persona',r:true},
-    {l:'Acompañar los primeros 2 pedidos de cada uno sin intervenir',r:true},
+    {l:'Acompañar los primeros 2 pedidos de cada uno sin intervenir (solo observar)',r:true},
     {l:'Corregir errores en el momento cuando aplique',r:true},
-    {l:'Tomar notas por persona para la evaluación posterior',r:true},
-  ],note:'NO hagas el picking por ellos. Observa y toma notas individualmente.'},
-  {emoji:'🔍',t:'Auditoría de picking',dur:'~20 min',items:[
-    {l:'Revisar pedidos completados de cada persona',r:true},
-    {l:'Evaluar calidad: vigencia, estado, temperatura',r:true},
-    {l:'Revisar orden del coche y uso de mochilas',r:true},
-    {l:'Retroalimentación a cada uno: 1 cosa bien + 1 a mejorar',r:true},
-  ],note:'Ahora pasa a la evaluación individual por persona.'},
-];
+    {l:'Observar: manipulación, orden, sustituciones, comunicación con cliente',r:true},
+  ],note:'NO hagas el picking por ellos. Observa e interviene solo si hay error crítico.'},
 
+  {emoji:'🔍',t:'Auditoría de picking',dur:'~20 min',items:[
+    {l:'Evaluar calidad del producto seleccionado: vigencia, estado, temperatura',r:true},
+    {l:'Revisar orden del coche y uso correcto de mochilas',r:true},
+    {l:'Retroalimentación individual: 1 fortaleza + 1 área de mejora concreta',r:true},
+    {l:'Foto de evidencia si hay error significativo',r:false},
+  ],note:'Sé directo y específico. La retroalimentación vaga no genera cambio.'},
+];
 const EVAL = [
   {b:'Conocimiento',id:'k1',q:'Conoce las funciones del rol'},
   {b:'Conocimiento',id:'k2',q:'Comprende cómo impacta la productividad'},
@@ -446,17 +435,58 @@ const EVAL = [
 ];
 
 const GUIDE = [
-  {emoji:'🏪',t:'Recorrido en tienda',pts:['Normativas de tienda completas — leerlas en grupo, no asumirlas','Comedor: único lugar para break. Prohibido en SSHH, área online o piso de venta','Ingreso/salida: siempre por RM o contralor','Quién es quién: Pickervisor = jefe / Agilizador = asigna pedidos / Supervisor Cencosud = emergencias']},
-  {emoji:'💰',t:'Modalidades de pago',pts:['Planilla: quincenal, sueldo mínimo. Ver boleta en sistema RRHH','Gig: por hora, varía según tienda. El pago depende de la app Zubale activa','Asistencia AMBAS modalidades: formulario al llegar y al retirarse','Gig: mismo número de celular de la app al marcar asistencia','No hablar de Recibo por Honorarios — eso lo maneja Adquisiciones']},
-  {emoji:'📲',t:'App Zubale',pts:['Es DISTINTA de Cengo y Janis — es para cobrar y gestionar la cuenta','Registro completo: ningún dato a medias. Verificarlo con cada persona','Un registro incompleto en Gig puede bloquear el pago']},
-  {emoji:'📱',t:'Apps de picking',pts:['Cengo: muestra pedidos, permite sustituciones y cierre','Janis: login con DNI, lista de productos del pedido','Ambas deben funcionar antes de iniciar picking']},
-  {emoji:'👥',t:'Reconocimiento del equipo',pts:['Pickervisor = primer punto de contacto operativo','Agilizador ≠ jefe, solo asigna pedidos','Supervisor Cencosud: tratar con respeto y protocolo']},
-  {emoji:'📦',t:'Proceso de picking',pts:['Faltante: góndola → almacén → cliente → Cengo','Sustitución: solo con OK del cliente, informar precio y modelo ANTES','Fríos en mochilas, frágiles arriba, carnes separadas']},
-  {emoji:'⭐',t:'CSAT — Lo más importante',pts:['1-5 del cliente al recibir el pedido. Meta: ≥70%','Lo baja: producto dañado, sustitución sin autorización, no contactar al cliente','Lo sube: contacto proactivo, producto perfecto, orden y presentación']},
-  {emoji:'🛒',t:'Picking con acompañamiento',pts:['Observar primeros 2 pedidos de cada uno sin intervenir','Tomar notas individuales en tiempo real','Corregir solo si hay error crítico']},
-  {emoji:'🔍',t:'Auditoría',pts:['Revisar con cada persona sus pedidos del día','1 fortaleza + 1 área de mejora específica','No apto → escalar al supervisor, no decidir solo']},
+  {emoji:'🏪',t:'Recorrido en tienda',pts:[
+    'Normativa: obligatorio marcar con ticket o código todo producto que se ingrese a tienda. Seguridad puede revisar mochila y chaleco — es parte del protocolo.',
+    'Tiempos de refrigerio: coordinados con el pickervisor. No se puede salir sin comunicarlo.',
+    'Flujo de compra: si el picker compra algo en tienda, debe ser sellado por personal autorizado antes de salir.',
+    'Recorrido: área online (donde se reciben y preparan pedidos), piso de venta (abarrotes, bazar, licores, perecibles). El picker debe saber dónde está cada zona.',
+  ]},
+  {emoji:'👥',t:'Reconocimiento de equipo',pts:[
+    'Supervisor: gestiona el equipo, resuelve situaciones de tienda, es el punto de escalamiento.',
+    'Pickervisor: jefe operativo inmediato del picker. Todo lo operativo va primero a él.',
+    'Agilizador: asigna pedidos — NO es el jefe del zubalero. El capacitador no hace esta función.',
+    'Personal Cencosud: personal de la tienda. Tratar con respeto y protocolo. Comunicarse solo cuando sea necesario.',
+    'Guardar contactos del supervisor y pickervisor en el celular antes de salir.',
+  ]},
+  {emoji:'💰',t:'Modalidades de pago',pts:[
+    'Planilla: pago quincenal (días 15 y último del mes), transferencia a cuenta bancaria. Sueldo mínimo S/ 1,130 + bonificación por rol.',
+    'Gig: pago semanal a través de la app Zubale. S/ 5.00 por orden de lunes a sábado, S/ 6.50 los domingos.',
+    'Asistencia OBLIGATORIA: registrar entrada Y salida en el formulario todos los días. Sin registro no se computa el turno.',
+    'App Zubale: debe estar descargada con los datos correctos y completos. Es el canal de pago en modalidad Gig.',
+    'No hablar de Recibo por Honorarios — eso lo gestiona Adquisiciones.',
+  ]},
+  {emoji:'📱',t:'Apps de picking — Cengo y Janis',pts:[
+    'Usuario propio: cada picker debe tener su usuario individual en Cengo y Janis. No se comparte cuenta.',
+    'Si no tiene usuario creado, el supervisor debe gestionarlo ANTES de que inicie picking.',
+    'Cengo: gestión del pedido, sustituciones, cierre de orden.',
+    'Janis: lista de productos, navegación por el pedido, registro de incidencias.',
+  ]},
+  {emoji:'📦',t:'Proceso de picking',pts:[
+    'Leer el pedido completo en Janis antes de empezar a picar.',
+    'Faltante: 1) buscar en góndola 2) verificar almacén 3) llamar al cliente y proponer alternativa 4) registrar en Janis.',
+    'Sustitución: solo con OK del cliente. Informar precio, vigencia y modelo ANTES de cambiar.',
+    'Manipulación: fríos en mochilas térmicas, frágiles arriba, carnes separadas de otros productos.',
+    'Orden del coche: por tipo de producto (fríos juntos, perecibles juntos), no por tamaño.',
+  ]},
+  {emoji:'⭐',t:'CSAT — Lo más importante',pts:[
+    'CSAT = calificación 1 a 5 del cliente al recibir su pedido.',
+    'Lo baja: producto dañado, sustitución sin autorización, no contactar al cliente.',
+    'Lo sube: contacto proactivo, producto en perfecto estado, orden y presentación.',
+    'Umbral mínimo: 70%. Por debajo genera seguimiento y re-capacitación automática.',
+  ]},
+  {emoji:'🛒',t:'Picking con acompañamiento',pts:[
+    'Primeros 2 pedidos: observar sin intervenir (salvo error crítico).',
+    'Corregir EN EL MOMENTO cuando aplique — no esperar a la auditoría.',
+    'El zubalero debe sentir acompañamiento, no vigilancia.',
+  ]},
+  {emoji:'🔍',t:'Auditoría',pts:[
+    'Evaluar calidad del producto: vigencia, estado, temperatura.',
+    'Revisar orden del coche y uso de mochilas.',
+    'Retroalimentación: 1 fortaleza + 1 área de mejora específica y concreta.',
+    'Si hay error grave: tomar foto como evidencia.',
+    'Resultado No apto → escalar al supervisor, no decidir solo.',
+  ]},
 ];
-
 // ══ STATE ══
 const COLORS = [['#E1F5EE','#085041'],['#EEEDFE','#3C3489'],['#FFF0DC','#7A4800'],['#EEF3FD','#0C447C'],['#FAECE7','#712B13']];
 let S = {
@@ -533,9 +563,9 @@ async function loadAlerts() {
 function demoAlerts() {
   const t = new Date().toISOString().slice(0,10);
   return [
-    {fila:2,tienda:'Wong 2 de Mayo',nombres:'Ana',apellidos:'García Ramos',dni:'74801234',telefono:'987654321',correo:'ana@gmail.com',tipo:'Picker',fechaIngreso:t,contactado:false,asistencia:false,notas:''},
-    {fila:3,tienda:'Wong 2 de Mayo',nombres:'Luis',apellidos:'Huaman Pérez',dni:'72345678',telefono:'976543210',correo:'luis@gmail.com',tipo:'Picker gig',fechaIngreso:t,contactado:false,asistencia:false,notas:''},
-    {fila:4,tienda:'Wong 2 de Mayo',nombres:'Carmen',apellidos:'Flores Ruiz',dni:'61234567',telefono:'965432109',correo:'carmen@gmail.com',tipo:'Picker',fechaIngreso:t,contactado:true,asistencia:false,notas:''},
+    {fila:2,tienda:'Wong Dos de Mayo',nombres:'Ana',apellidos:'García Ramos',dni:'74801234',telefono:'987654321',correo:'ana@gmail.com',tipo:'Picker',fechaIngreso:t,contactado:false,asistencia:false,notas:''},
+    {fila:3,tienda:'Wong Dos de Mayo',nombres:'Luis',apellidos:'Huaman Pérez',dni:'72345678',telefono:'976543210',correo:'luis@gmail.com',tipo:'Picker gig',fechaIngreso:t,contactado:false,asistencia:false,notas:''},
+    {fila:4,tienda:'Wong Dos de Mayo',nombres:'Carmen',apellidos:'Flores Ruiz',dni:'61234567',telefono:'965432109',correo:'carmen@gmail.com',tipo:'Picker',fechaIngreso:t,contactado:true,asistencia:false,notas:''},
   ];
 }
 
@@ -558,7 +588,10 @@ function renderAlert() {
 
 function renderAlertCards(data) {
   const list = document.getElementById('alert-list');
-  list.innerHTML = data.map((z,i) => {
+  // Filter: show only today's or future entries
+    const today = new Date().toISOString().slice(0,10);
+    data = data.filter(z => !z.fechaIngreso || z.fechaIngreso >= today);
+    list.innerHTML = data.map((z,i) => {
     const id = 'a'+(z.fila||i);
     const c = COLORS[i % COLORS.length];
     const ini = ((z.nombres||'?')[0] + (z.apellidos||'?')[0]).toUpperCase();
@@ -799,7 +832,20 @@ function nextStep() {
   renderStep();
 }
 
-function confirmBack() { if (confirm('¿Salir de la sesión? El progreso no se guardará.')) { S.group = []; back(); } }
+function confirmBack() {
+  if (S.step > 0) {
+    // Go to previous step
+    S.step--;
+    renderStep();
+    document.getElementById('ss-content').scrollTop = 0;
+  } else {
+    // On first step — confirm exit
+    if (confirm('¿Salir de la sesión? El progreso no se guardará.')) {
+      S.group = [];
+      back();
+    }
+  }
+}
 
 // ══ EVAL (GROUP) ══
 function startEval() {
@@ -932,7 +978,6 @@ async function saveAll() {
       valorFinal: pct+'%', estado: status.l.split(' ')[0],
       bloqueDebil: pK<=pC&&pK<=pS?'Conocimiento':pC<=pS?'Comunicación':'Atención',
       accion: pct>=85?'Refuerzo periódico':pct>=70?'Re-capacitación en piso':'Escalar a operaciones',
-      seguimiento: S.groupAtt[p.id]==='Sí'?'OK':'Pendiente',
       observaciones: S.groupObs[p.id] || '',
       asistenciaManana: S.groupAtt[p.id],
     };
