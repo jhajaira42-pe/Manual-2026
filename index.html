@@ -444,7 +444,7 @@ const GUIDE = [
   {emoji:'👥',t:'Reconocimiento de equipo',pts:[
     'Supervisor: gestiona el equipo, resuelve situaciones de tienda, es el punto de escalamiento.',
     'Pickervisor: jefe operativo inmediato del picker. Todo lo operativo va primero a él.',
-    'Agilizador: asigna pedidos — NO es el jefe del zubalero. El capacitador no hace esta función.',
+    'Agilizador: monitorea el flujo operativo — NO es el jefe del zubalero. El capacitador no hace esta función.',
     'Personal Cencosud: personal de la tienda. Tratar con respeto y protocolo. Comunicarse solo cuando sea necesario.',
     'Guardar contactos del supervisor y pickervisor en el celular antes de salir.',
   ]},
@@ -563,9 +563,9 @@ async function loadAlerts() {
 function demoAlerts() {
   const t = new Date().toISOString().slice(0,10);
   return [
-    {fila:2,tienda:'Wong Dos de Mayo',nombres:'Ana',apellidos:'García Ramos',dni:'74801234',telefono:'987654321',correo:'ana@gmail.com',tipo:'Picker',fechaIngreso:t,contactado:false,asistencia:false,notas:''},
-    {fila:3,tienda:'Wong Dos de Mayo',nombres:'Luis',apellidos:'Huaman Pérez',dni:'72345678',telefono:'976543210',correo:'luis@gmail.com',tipo:'Picker gig',fechaIngreso:t,contactado:false,asistencia:false,notas:''},
-    {fila:4,tienda:'Wong Dos de Mayo',nombres:'Carmen',apellidos:'Flores Ruiz',dni:'61234567',telefono:'965432109',correo:'carmen@gmail.com',tipo:'Picker',fechaIngreso:t,contactado:true,asistencia:false,notas:''},
+    {fila:2,tienda:'Wong Dos de Mayo',nombres:'Ana',apellidos:'García Ramos',dni:'74801234',telefono:'987654321',tipo:'Picker',fechaIngreso:t,turno:'AM',contactado:false,asistencia:false},
+    {fila:3,tienda:'Wong Dos de Mayo',nombres:'Luis',apellidos:'Huaman Pérez',dni:'72345678',telefono:'976543210',tipo:'Picker gig',fechaIngreso:t,turno:'AM',contactado:false,asistencia:false},
+    {fila:4,tienda:'Wong Dos de Mayo',nombres:'Carmen',apellidos:'Flores Ruiz',dni:'61234567',telefono:'965432109',tipo:'Picker',fechaIngreso:t,turno:'PM',contactado:true,asistencia:false},
   ];
 }
 
@@ -597,13 +597,18 @@ function renderAlertCards(data) {
     const ini = ((z.nombres||'?')[0] + (z.apellidos||'?')[0]).toUpperCase();
     const gig = (z.tipo||'').toLowerCase().includes('gig');
     const sel = alertSelected.has(id);
+    const tc = z.turno==='AM'?['#EEF3FD','#0C447C']:z.turno==='PM'?['#FFF0DC','#633806']:null;
     return `<div class="zcard ${sel?'sel':''}" id="alc-${id}" style="gap:10px">
       <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:0">
         <div class="zchk" id="achk-${id}" onclick="toggleAlertSel('${id}',event)" style="flex-shrink:0">${sel?'✓':''}</div>
         <div class="zav" style="background:${c[0]};color:${c[1]}">${ini}</div>
         <div class="zinfo">
           <div class="zname">${z.nombres} ${z.apellidos}</div>
-          <div class="zmeta">📱 ${z.telefono} · <span class="ztag ${gig?'tg-gig':'tg-pla'}" style="font-size:10px;padding:1px 6px">${gig?'Gig':'Planilla'}</span></div>
+          <div class="zmeta" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+            <span>📱 ${z.telefono}</span>
+            <span class="ztag ${gig?'tg-gig':'tg-pla'}" style="font-size:10px;padding:1px 6px">${gig?'Gig':'Planilla'}</span>
+            ${tc?`<span style="font-size:10px;font-weight:700;padding:1px 8px;border-radius:20px;background:${tc[0]};color:${tc[1]}">${z.turno}</span>`:''}
+          </div>
           <div style="font-size:11px;color:${z.contactado?'#0F6E48':'#C0C4BC'};margin-top:2px">${z.contactado?'✓ Contactado':'· Pendiente'}</div>
         </div>
       </div>
@@ -654,6 +659,7 @@ function startGroupFromAlert() {
       nombres: z.nombres, dni: z.dni,
       tienda: z.tienda, tipo: z.tipo,
       modalidad: (z.tipo||'').toLowerCase().includes('gig') ? 'Gig' : 'Planilla',
+      turno: z.turno||'',
     }));
   if (!S.group.length) return;
   S.step = 0; S.stepsDone = {};
@@ -672,7 +678,7 @@ function addFromAlert(z) {
     id: 'a'+z.fila, fila: z.fila,
     nombre: z.nombres, apellidos: z.apellidos,
     nombres: z.nombres, dni: z.dni,
-    tienda: z.tienda, tipo: z.tipo,
+    tienda: z.tienda, tipo: z.tipo, turno: z.turno||'',
     modalidad: (z.tipo||'').toLowerCase().includes('gig') ? 'Gig' : 'Planilla',
   }];
   S.step = 0; S.stepsDone = {};
@@ -699,7 +705,7 @@ function renderGroupSelect() {
       const gig = (z.tipo||'').toLowerCase().includes('gig');
       return `<div class="zcard ${sel?'sel':''}" id="zc-${id}" onclick="toggleGroup('${id}',${JSON.stringify(z).replace(/'/g,'&apos;')})">
         <div class="zav" style="background:${c[0]};color:${c[1]}">${ini}</div>
-        <div class="zinfo"><div class="zname">${z.nombres} ${z.apellidos}</div><div class="zmeta"><span class="ztag ${gig?'tg-gig':'tg-pla'}">${gig?'Gig':'Planilla'}</span></div></div>
+        <div class="zinfo"><div class="zname">${z.nombres} ${z.apellidos}</div><div class="zmeta" style="display:flex;gap:5px;align-items:center"><span class="ztag ${gig?'tg-gig':'tg-pla'}">${gig?'Gig':'Planilla'}</span>${z.turno?`<span style="font-size:10px;font-weight:600;padding:1px 6px;border-radius:20px;background:#EEF3FD;color:#0C447C">${z.turno}</span>`:''}</div></div>
         <div class="zchk">${sel?'✓':''}</div>
       </div>`;
     }).join('');
@@ -727,7 +733,7 @@ function toggleGroup(id, zRaw) {
       id, fila: z.fila,
       nombre: z.nombres, apellidos: z.apellidos,
       nombres: z.nombres, dni: z.dni,
-      tienda: z.tienda, tipo: z.tipo,
+      tienda: z.tienda, tipo: z.tipo, turno: z.turno||'',
       modalidad: (z.tipo||'').toLowerCase().includes('gig') ? 'Gig' : 'Planilla',
     });
   }
@@ -970,7 +976,7 @@ async function saveAll() {
     const failed = S.groupFailed[p.id] || new Set();
     const payload = {
       fecha, tienda: p.tienda, nombres: p.nombre, apellidos: p.apellidos||'',
-      dni: p.dni, antiguedad: 'Nuevo', modalidad: p.modalidad,
+      dni: p.dni, antiguedad: 'Nuevo', modalidad: p.modalidad, turno: p.turno||'',
       capacitador: S.prof.nombre || 'Sin nombre', tipo: p.tipo,
       filaAlerta: p.fila,
       ...Object.fromEntries(EVAL.map(e => [e.id, !failed.has(e.id)])),
