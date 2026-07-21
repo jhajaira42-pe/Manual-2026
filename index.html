@@ -576,11 +576,6 @@ function renderAlert() {
   alertSelected = new Set();
   loadAlerts().then(data => {
     const list = document.getElementById('alert-list');
-    if (!data.length) { 
-      list.innerHTML = '<div style="text-align:center;padding:48px;color:var(--sub);font-size:13px">Sin ingresos para hoy</div>'; 
-      updateAlertGroupBtn();
-      return; 
-    }
     window._alertData = data;
     renderAlertCards(data);
   });
@@ -588,10 +583,11 @@ function renderAlert() {
 
 function renderAlertCards(data) {
   const list = document.getElementById('alert-list');
-  // Filter: show only today's or future entries
-    const today = new Date().toISOString().slice(0,10);
-    data = data.filter(z => !z.fechaIngreso || z.fechaIngreso >= today);
-    list.innerHTML = data.map((z,i) => {
+  if (!data.length) {
+    document.getElementById('alert-list').innerHTML = '<div style="text-align:center;padding:48px;color:var(--sub);font-size:13px">Sin ingresos para hoy</div>';
+    updateAlertGroupBtn(); return;
+  }
+  list.innerHTML = data.map((z,i) => {
     const id = 'a'+(z.fila||i);
     const c = COLORS[i % COLORS.length];
     const ini = ((z.nombres||'?')[0] + (z.apellidos||'?')[0]).toUpperCase();
